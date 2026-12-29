@@ -112,7 +112,7 @@ export default function PriorityQueue({
           {actionableCount > DAILY_CAPACITY && (
             <p className="mt-4 text-xs text-slate-500">
               {actionableCount - DAILY_CAPACITY} additional
-              actionable orders are outside today's capacity.
+              actionable orders are outside today&apos;s capacity.
             </p>
           )}
         </div>

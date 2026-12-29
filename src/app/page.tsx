@@ -68,9 +68,39 @@ export default function Home() {
     }
   }
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
+useEffect(() => {
+  let cancelled = false;
+
+  async function fetchInitialOrders() {
+    try {
+      const response = await fetch("/api/orders");
+
+      if (!response.ok) {
+        throw new Error("Unable to load orders.");
+      }
+
+      const data = await response.json();
+
+      if (!cancelled) {
+        setOrders(data);
+      }
+    } catch {
+      if (!cancelled) {
+        setError("Unable to load orders. Please try again.");
+      }
+    } finally {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    }
+  }
+
+  fetchInitialOrders();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   const filteredOrders = orders.filter((order) => {
     const query = search.trim().toLowerCase();

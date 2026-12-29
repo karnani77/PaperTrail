@@ -57,9 +57,41 @@ export default function OrderPanel({
     }
   }
 
-  useEffect(() => {
-    loadHistory();
-  }, [order.reference]);
+useEffect(() => {
+  let cancelled = false;
+
+  async function fetchInitialHistory() {
+    try {
+      const response = await fetch(
+        `/api/orders/${order.reference}/history`
+      );
+
+      if (!response.ok) {
+        throw new Error();
+      }
+
+      const data = await response.json();
+
+      if (!cancelled) {
+        setHistory(data);
+      }
+    } catch {
+      if (!cancelled) {
+        setHistoryError("Unable to load audit history.");
+      }
+    } finally {
+      if (!cancelled) {
+        setHistoryLoading(false);
+      }
+    }
+  }
+
+  fetchInitialHistory();
+
+  return () => {
+    cancelled = true;
+  };
+}, [order.reference]);
 
   async function updateOrder(action: string) {
     setError("");

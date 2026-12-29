@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Order } from "@/lib/types";
 import { TODAY } from "@/lib/config";
 import OrderPanel from "@/components/OrderPanel";
+import PriorityQueue from "@/components/PriorityQueue";
 
 const STAGES = [
   "RECEIVED",
@@ -188,7 +189,12 @@ export default function Home() {
             </button>
           ))}
         </div>
-
+        {!loading && !error && (
+  <PriorityQueue
+    orders={orders}
+    onSelect={setSelectedOrder}
+  />
+)}
         <section className="rounded-xl border border-slate-200 bg-white">
 
           <div className="border-b border-slate-200 p-5">

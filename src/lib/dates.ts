@@ -78,3 +78,53 @@ export function getDeadlineStatus(
 export function formatDate(date: Date | string): string {
   return dateOnly(date).toISOString().split("T")[0];
 }
+export function getWorkingDaysDifference(
+  from: string | Date,
+  to: string | Date
+): number {
+  const start = dateOnly(from);
+  const end = dateOnly(to);
+
+  if (start > end) {
+    return -getWorkingDaysDifference(to, from);
+  }
+
+  let count = 0;
+  const current = new Date(start);
+
+  while (current < end) {
+    current.setUTCDate(current.getUTCDate() + 1);
+
+    if (isWorkingDay(current)) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+export function getDeadlineLabel(
+  dueDate: string,
+  stage: string,
+  today = TODAY
+): string {
+  if (stage === "DELIVERED") {
+    return "Completed";
+  }
+
+  const days = getWorkingDaysDifference(today, dueDate);
+
+  if (dateOnly(dueDate) < dateOnly(today)) {
+    const overdue = Math.abs(days);
+
+    if (overdue === 0) return "Past due";
+
+    return `${overdue} working day${overdue === 1 ? "" : "s"} overdue`;
+  }
+
+  if (dateOnly(dueDate).getTime() === dateOnly(today).getTime()) {
+    return "Due today";
+  }
+
+  return `${days} working day${days === 1 ? "" : "s"} left`;
+}

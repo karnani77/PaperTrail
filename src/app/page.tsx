@@ -6,6 +6,8 @@ import type { Order } from "@/lib/types";
 import { TODAY } from "@/lib/config";
 import OrderPanel from "@/components/OrderPanel";
 import PriorityQueue from "@/components/PriorityQueue";
+import OperationsInsights from "@/components/OperationsInsights";
+import { getDeadlineLabel } from "@/lib/dates";
 
 const STAGES = [
   "RECEIVED",
@@ -219,11 +221,23 @@ useEffect(() => {
             </button>
           ))}
         </div>
-        {!loading && !error && (
-  <PriorityQueue
-    orders={orders}
-    onSelect={setSelectedOrder}
-  />
+       {!loading && !error && (
+  <>
+    <OperationsInsights
+      orders={orders}
+      onSelect={setSelectedOrder}
+      onStageSelect={(value) => {
+        setStage(value);
+        setStatus("ALL");
+        setSearch("");
+      }}
+    />
+
+    <PriorityQueue
+      orders={orders}
+      onSelect={setSelectedOrder}
+    />
+  </>
 )}
         <section className="rounded-xl border border-slate-200 bg-white">
 
@@ -349,8 +363,22 @@ useEffect(() => {
                       </td>
 
                       <td className="px-5 py-4">
-                        {displayDate(order.dueDate)}
-                      </td>
+  {displayDate(order.dueDate)}
+
+  <p
+    className={`mt-1 text-xs font-medium ${
+      order.deadlineStatus === "LATE"
+        ? "text-red-600"
+        : order.deadlineStatus === "AT_RISK"
+        ? "text-amber-600"
+        : order.deadlineStatus === "COMPLETED"
+        ? "text-slate-500"
+        : "text-emerald-600"
+    }`}
+  >
+    {getDeadlineLabel(order.dueDate, order.stage)}
+  </p>
+</td>
 
                       <td className="px-5 py-4 text-slate-500">
                         {displayDate(order.neededBy)}

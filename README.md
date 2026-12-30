@@ -54,6 +54,10 @@ I chose SQLite to minimize setup requirements and make the application easy to e
 - Place orders on hold with a mandatory reason.
 - Resume orders from their previous stage.
 - View an audit history of workflow changes.
+- Interactive workflow distribution with stage-based filtering.
+- Working-day countdowns for upcoming and overdue deadlines.
+- Data quality alerts for missing hold reasons and possible duplicate orders.
+- Direct access to flagged orders for manual review without automatically deleting or modifying records.
 
 ### Customer Tracking
 
@@ -176,7 +180,7 @@ Run the automated tests using:
 npm test
 ```
 
-The project contains 60 automated tests:
+The project contains 68 automated tests:
 
 | Test suite | Tests |
 |---|---:|
@@ -184,13 +188,20 @@ The project contains 60 automated tests:
 | Workflow transitions | 18 |
 | Priority queue | 10 |
 | API integration | 13 |
-| Total | 60 |
+| Working-day countdowns | 8 |
+| **Total** | **68** |
 
-The tests cover weekend handling, deadline boundaries, invalid workflow transitions, mandatory hold reasons, audit records, customer privacy, email normalization, and priority queue capacity.
+The tests cover weekend handling, deadline boundaries,
+working-day countdowns, invalid workflow transitions,
+mandatory hold reasons, audit records, customer privacy,
+email normalization, and priority queue capacity.
 
-API integration tests invoke the actual route handlers using an isolated temporary SQLite database, ensuring that testing does not modify the application database.
+API integration tests invoke the actual route handlers
+using an isolated temporary SQLite database, ensuring
+that testing does not modify the application database.
 
-I also verified the TypeScript compilation, production build, and application setup from a fresh local clone.
+I also verified TypeScript compilation, the production
+build, and application setup from a fresh local clone.
 
 ## 8. Learning a New Tool — Prisma
 

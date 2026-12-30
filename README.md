@@ -252,7 +252,12 @@ The current application is a local demonstration. The operations APIs are not au
 
 ## 11. Time Spent
 
-Approximately [update total hours before submission], including environment setup, learning Prisma, implementation, debugging, testing, and documentation.
+Approximately 4 hours spent on environment setup,
+learning Prisma, application development, debugging,
+automated testing, UI improvements, and documentation.
+
+Additional time was allocated to reviewing the
+implementation and preparing the demonstration video.
 
 ---
 
